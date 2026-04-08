@@ -1,0 +1,41 @@
+variables:
+  REPOSITORY: hina027
+  IMAGE_TAG: latest
+  KUBE_CONTEXT: hina027/deploy-node-js-app-on-aws-eks-using-gitlab-cicd:gitlab-project 
+default: 
+  before_script:
+    - docker info
+
+stages:
+  - docker build
+  - docker push
+  - deploy to EKS
+
+Build docker image:
+  stage: docker build  
+  before_script:
+    - docker login -u $CI_DEPLOY_USER -p $CI_DEPLOY_PASSWORD $CI_REGISTRY
+  script:
+    - docker build -t $CI_REGISTRY .  
+
+Push to registry:
+  stage: docker push
+  before_script:
+    - docker login -u $CI_DEPLOY_USER -p $CI_DEPLOY_PASSWORD $CI_REGISTRY
+  script:
+    - docker push $CI_REGISTRY  
+
+deploy to eks:
+  stage: deploy to EKS
+  image:
+    name: bitnami/kubectl:latest
+    entrypoint: ['']
+  before_script:
+    - kubectl config use-context "$KUBE_CONTEXT"
+  script:
+    - kubectl apply -f node-app.yaml 
+          
+
+
+
+                            
