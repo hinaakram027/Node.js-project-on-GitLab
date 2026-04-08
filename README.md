@@ -45,6 +45,8 @@ sudo apt install gitlab-runner
 ```
 sudo gitlab-runner register
 ```
+<img width="1365" height="309" alt="gitlab runner registered" src="https://github.com/user-attachments/assets/c88b4d09-9887-4a48-9a7d-c8761f64dbc4" />
+
 <img width="1365" height="636" alt="gitlab runner ui page" src="https://github.com/user-attachments/assets/67f5a01e-2ddf-4ab6-95af-0e27816f7b94" />
 
 ## Step 4: AWS Configure - 
